@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  inference:
+    build: .
+    image: llama3-inference:latest
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    environment:
+      - MODEL_NAME=/app/model
+      - HF_TOKEN=
+    volumes:
+      - ./model:/app/model
+    ports:
+      - "8000:8000"
+    runtime: nvidia
